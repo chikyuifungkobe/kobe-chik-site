@@ -1,42 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Business Development Representative in Hong Kong. Enterprise tech BD across HK, TW, SG, ASEAN. Trilingual (English, Cantonese, Mandarin)." />
+  <meta
+    name="description"
+    content="Kobe Chik — Enterprise Tech Business Development Representative in Hong Kong. AI-powered outbound across Greater China (HK, TW, Mainland China) and ASEAN (SG & Southeast Asia). Trilingual in English, Cantonese, and Mandarin."
+  />
   <meta name="author" content="Kobe Chik" />
-  <title>Kobe Chik — BDR · Enterprise tech · APAC</title>
+  <title>Kobe Chik — Enterprise Tech BDR · Greater China &amp; ASEAN</title>
 
-  <link rel="canonical" href="https://v0-kobechik.vercel.app/" />
-  <meta property="og:title" content="Kobe Chik — BDR · Enterprise tech · APAC" />
-  <meta property="og:description" content="Business Development Representative in Hong Kong. Enterprise tech BD across HK, TW, SG, ASEAN. Trilingual (English, Cantonese, Mandarin)." />
+  <link rel="canonical" href="https://kobechik.vercel.app/" />
+  <meta property="og:title" content="Kobe Chik — Enterprise Tech BDR · Greater China &amp; ASEAN" />
+  <meta
+    property="og:description"
+    content="Turning Greater China & ASEAN markets into qualified enterprise pipeline. 3,000+ C-level touches & 120+ BANT opportunities."
+  />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://v0-kobechik.vercel.app/" />
-  <meta property="og:image" content="https://v0-kobechik.vercel.app/assets/og-image.jpg" />
+  <meta property="og:url" content="https://kobechik.vercel.app/" />
+  <meta property="og:image" content="https://kobechik.vercel.app/assets/og-image-v2.jpg" />
+  <meta property="og:image:alt" content="Kobe Chik — Enterprise Tech BDR across Greater China and ASEAN" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kobe Chik — BDR · Enterprise tech · APAC" />
-  <meta name="twitter:description" content="Business Development Representative in Hong Kong. Enterprise tech BD across HK, TW, SG, ASEAN. Trilingual (English, Cantonese, Mandarin)." />
-  <meta name="twitter:image" content="https://v0-kobechik.vercel.app/assets/og-image.jpg" />
+  <meta name="twitter:title" content="Kobe Chik — Enterprise Tech BDR · Greater China &amp; ASEAN" />
+  <meta
+    name="twitter:description"
+    content="3,000+ executive touches & 120+ BANT opportunities across Greater China + ASEAN markets. Trilingual in English, Cantonese & Mandarin."
+  />
+  <meta name="twitter:image" content="https://kobechik.vercel.app/assets/og-image-v2.jpg" />
 
-  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
-  <link rel="apple-touch-icon" href="/assets/icon-512.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="assets/icon-512.png" />
   <link rel="stylesheet" href="styles.css" />
+
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Kobe Chik",
-      "url": "https://v0-kobechik.vercel.app/",
-      "image": "https://v0-kobechik.vercel.app/assets/og-image.jpg",
+      "url": "https://kobechik.vercel.app/",
+      "image": "https://kobechik.vercel.app/assets/og-image-v2.jpg",
       "jobTitle": "Business Development Representative",
-      "description": "Business Development Representative in Hong Kong. Enterprise tech BD across HK, TW, SG, ASEAN. Trilingual (English, Cantonese, Mandarin).",
+      "description": "Enterprise Tech Business Development Representative in Hong Kong covering Greater China and ASEAN markets.",
       "email": "mailto:chikyuifungkobe@gmail.com",
       "address": {
         "@type": "PostalAddress",
@@ -48,8 +55,13 @@
     }
   </script>
   <script>
-    // Enable progressive motion only when JS runs (keeps content visible without JS)
     document.documentElement.classList.add("js");
+    try {
+      var savedTheme = localStorage.getItem("kobe-apple-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
   </script>
 </head>
 <body>
@@ -57,173 +69,341 @@
 
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="Kobe Chik — home">Kobe Chik</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
+      <a href="#top" class="logo" id="brand-logo" aria-label="Kobe Chik — home">Kobe Chik</a>
+
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Stack</a></li>
+          <li><a href="#education">Credentials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle-btn"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch appearance between Space Black and Silver"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-label-text" id="theme-label">Silver</span>
+        </button>
+        <a href="#contact" class="nav-cta-sm" id="nav-connect-cta">Connect</a>
+        <button
+          id="nav-toggle-btn"
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <!-- Hero -->
     <section id="top" class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-inner">
-        <h1 id="hero-heading" class="hero-enter" data-hero-step="0">Kobe Chik</h1>
-        <p class="hero-role hero-enter" data-hero-step="1">BDR · Enterprise Tech · APAC (HK / TW / SG / ASEAN)</p>
-        <p class="hero-location hero-enter" data-hero-step="2">Hong Kong <span class="muted">(Hong Kong PR)</span></p>
-        <p class="hero-lede hero-enter" data-hero-step="3">
-          Results-driven BDR with proven performance at big tech and startups.
-          Skilled at leveraging AI, automation and data to qualify leads and
-          accelerate revenue growth.
-        </p>
-        <p class="hero-open hero-enter" data-hero-step="4">
-          Open to business development and tech sales roles in enterprise tech and startups.
-        </p>
-        <div class="social-links hero-social hero-enter" data-hero-step="5" aria-label="Social links">
-          <a class="social-link" href="mailto:chikyuifungkobe@gmail.com" aria-label="Email Kobe">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
-          </a>
-          <a class="social-link" href="https://wa.me/85246781645" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kobe">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.56 3.75 1.53 5.28L2 22l4.94-1.6a9.87 9.87 0 0 0 5.1 1.4h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.11h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1 1 1.02-3.02-.2-.31a8.16 8.16 0 0 1-1.26-4.35c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.53-3.69 8.22-8.24 8.22zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.4-.12-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-1.46-.73-2.42-1.3-3.38-2.95-.26-.44.26-.41.74-1.37.08-.17.04-.31-.03-.43-.08-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.68 2.12.83 2.55.66 3.01.62.46-.04 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
-          </a>
-          <a class="social-link" href="https://www.linkedin.com/in/kobechik" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
-          </a>
-          <a class="social-link" href="https://www.instagram.com/kobechik" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-          </a>
+      <div class="container">
+        <div class="hero-top">
+          <p class="eyebrow reveal" style="--delay: 0">Enterprise Tech Business Development · Greater China &amp; ASEAN</p>
+          <h1 id="hero-heading" class="reveal" style="--delay: 1">Kobe Chik.</h1>
+          <p class="hero-statement reveal" style="--delay: 2">
+            Turning Greater China &amp; ASEAN markets into qualified enterprise pipeline.
+            <span class="muted-phrase">
+              AI-powered outbound across Hong Kong, Taiwan, Mainland China, Singapore, and Southeast Asia.
+            </span>
+          </p>
+          <p class="hero-meta reveal" style="--delay: 3">
+            <strong>Hong Kong (Permanent Resident)</strong> · Open to Enterprise Tech &amp; High-Growth Sales / BDR Roles
+          </p>
+
+          <div class="btn-row reveal" style="--delay: 4">
+            <a href="#contact" class="btn-primary" id="hero-connect-btn">Let’s Connect</a>
+            <a
+              href="assets/Kobe_Chik_Resume.pdf"
+              download="Kobe_Chik_Resume.pdf"
+              class="btn-secondary"
+              id="hero-download-cv-btn"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Download CV (PDF)
+            </a>
+          </div>
+
+          <div class="apple-links reveal" style="--delay: 5" aria-label="Direct profiles">
+            <a
+              class="apple-link"
+              id="hero-linkedin-link"
+              href="https://www.linkedin.com/in/kobechik"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 14 14 6M8 6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a
+              class="apple-link"
+              id="hero-email-link"
+              href="mailto:chikyuifungkobe@gmail.com"
+            >
+              Email
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 14 14 6M8 6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a
+              class="apple-link"
+              id="hero-whatsapp-link"
+              href="https://wa.me/85246781645"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 14 14 6M8 6h6v6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
         </div>
 
-        <ul class="hero-stats reveal-stagger" aria-label="Key metrics" data-animate="stats">
-          <li class="reveal" style="--reveal-delay: 0">
-            <span class="stat-value" data-count="2000" data-suffix="+">2,000+</span>
-            <span class="stat-label">Prospecting touches<br /><span class="stat-sub">C-level / senior · APAC</span></span>
+        <ul class="kpi-grid" aria-label="Key business development metrics" data-animate="stats">
+          <li class="kpi-card reveal" style="--delay: 1">
+            <span class="stat-value" data-count="3000" data-suffix="+">3,000+</span>
+            <div>
+              <span class="stat-title">Executive touches</span>
+              <span class="stat-sub">C-level &amp; senior IT outreach across Greater China + ASEAN</span>
+            </div>
           </li>
-          <li class="reveal" style="--reveal-delay: 1">
-            <span class="stat-value" data-count="70" data-suffix="+">70+</span>
-            <span class="stat-label">Opportunities qualified<br /><span class="stat-sub">BANT</span></span>
+          <li class="kpi-card reveal" style="--delay: 2">
+            <span class="stat-value" data-count="120" data-suffix="+">120+</span>
+            <div>
+              <span class="stat-title">BANT opportunities</span>
+              <span class="stat-sub">Qualified via discovery into Client Executive pipeline</span>
+            </div>
           </li>
-          <li class="reveal" style="--reveal-delay: 2">
+          <li class="kpi-card reveal" style="--delay: 3">
             <span class="stat-value" data-count="80" data-suffix="+">80+</span>
-            <span class="stat-label">Daily activities<br /><span class="stat-sub">Calls + emails</span></span>
+            <div>
+              <span class="stat-title">Daily outbound activities</span>
+              <span class="stat-sub">Consistent cold-call &amp; personalized email cadence</span>
+            </div>
           </li>
-          <li class="reveal" style="--reveal-delay: 3">
+          <li class="kpi-card reveal" style="--delay: 4">
             <span class="stat-value" data-count="300" data-suffix="+">300+</span>
-            <span class="stat-label">Weekly unique leads</span>
+            <div>
+              <span class="stat-title">Weekly unique leads</span>
+              <span class="stat-sub">Researched, enriched &amp; sequenced every week</span>
+            </div>
           </li>
         </ul>
-
-        <div class="hero-langs reveal" data-animate aria-label="Languages">
-          <p class="langs-advantage">Trilingual APAC BD advantage — covering HK, TW, SG, Mainland China, and ASEAN without a language barrier.</p>
-          <ul class="lang-chips reveal-stagger" role="list">
-            <li class="reveal" style="--reveal-delay: 0">English <span>(IELTS 7.0)</span></li>
-            <li class="reveal" style="--reveal-delay: 1">Cantonese <span>(Native)</span></li>
-            <li class="reveal" style="--reveal-delay: 2">Mandarin <span>(Excellent)</span></li>
-          </ul>
-        </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="section about sticky-story" aria-labelledby="about-heading">
-      <div class="container sticky-story-inner">
-        <div class="sticky-story-pin">
-          <h2 id="about-heading" class="reveal">About</h2>
-          <div class="parallax-wrap reveal" data-parallax="0.12">
-            <picture>
-              <source srcset="assets/kobe-portrait.webp" type="image/webp" />
-              <img
-                class="about-portrait parallax-target"
-                src="assets/kobe-portrait.jpg"
-                alt="Portrait of Kobe Chik smiling at sunset"
-                width="180"
-                height="180"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </div>
+    <!-- About & NetApp INSIGHT Bento Grid -->
+    <section id="about" class="section section-alt" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">About</p>
+          <h2 id="about-heading" class="section-title">
+            High-velocity outbound. <span class="muted-phrase">Built on regional fluency and modern sales tech.</span>
+          </h2>
         </div>
-        <div class="sticky-story-scroll">
-          <div class="about-intro">
-            <p class="lead reveal">
-              Results-driven BDR with proven performance at big tech and startups.
-              Skilled at leveraging AI, automation and data to qualify leads and
-              accelerate revenue growth in a fast-paced environment. Quick-learning
-              problem-solver committed to efficiency and measurable sales outcomes.
-            </p>
-          </div>
 
-          <div class="about-langs reveal">
-            <h3 class="about-langs-heading">Languages</h3>
-            <p class="about-langs-note">English, Cantonese and Mandarin — a practical edge for enterprise BD across APAC markets.</p>
-            <ul class="lang-chips reveal-stagger" role="list">
-              <li class="reveal" style="--reveal-delay: 0">English <span>(IELTS 7.0)</span></li>
-              <li class="reveal" style="--reveal-delay: 1">Cantonese <span>(Native)</span></li>
-              <li class="reveal" style="--reveal-delay: 2">Mandarin <span>(Excellent)</span></li>
+        <div class="bento-grid">
+          <!-- Story + New Headshot -->
+          <article class="bento-card bento-story reveal" style="--delay: 0">
+            <div class="story-header">
+              <picture>
+                <source srcset="assets/kobe-portrait-v2.webp" type="image/webp" />
+                <img
+                  class="about-portrait"
+                  src="assets/kobe-portrait-v2.jpg"
+                  alt="Kobe Chik in a black suit at NetApp INSIGHT"
+                  width="184"
+                  height="184"
+                  loading="eager"
+                  decoding="async"
+                />
+              </picture>
+              <div class="story-name-block">
+                <h3>Kobe Chik</h3>
+                <p>Enterprise Tech BDR · Representing NetApp via Harte Hanks</p>
+              </div>
+            </div>
+
+            <div class="story-copy">
+              <p>
+                Enterprise prospecting across <strong>Greater China + ASEAN markets</strong> isn’t won by volume alone—it takes
+                <strong>cultural nuance, sharp account research, and disciplined execution</strong>.
+                From building 0-to-1 client and investor pipelines at a Hong Kong startup to originating
+                <strong>120+ qualified opportunities</strong> for global data-infrastructure leader <strong>NetApp</strong>,
+                I specialize in turning cold territories into warm executive conversations.
+              </p>
+              <p>
+                By pairing high-throughput calling and sequencing (Orum &amp; Salesloft) with AI-assisted
+                outbound intelligence (Autobound, Perplexity &amp; Claude), I spend less time on manual
+                list-building and more time in high-value discovery calls with decision-makers.
+              </p>
+            </div>
+          </article>
+
+          <!-- Trilingual Regional Advantage (Single authoritative language block) -->
+          <aside class="bento-card bento-langs reveal" style="--delay: 1" aria-label="Language proficiency">
+            <div>
+              <p class="eyebrow">Regional Edge</p>
+              <h3>Three languages. Zero barriers across Greater China &amp; ASEAN.</h3>
+              <p class="card-note">
+                Switching seamlessly between executive conversations in Hong Kong, Taiwan, Mainland China, Singapore, and Southeast Asia.
+              </p>
+            </div>
+
+            <ul class="lang-spec-list">
+              <li>
+                <div class="lang-spec-top">
+                  <strong>Cantonese</strong>
+                  <span class="lang-badge">Native</span>
+                </div>
+                <span class="lang-region">Hong Kong &amp; Greater Bay Area executive rapport</span>
+              </li>
+              <li>
+                <div class="lang-spec-top">
+                  <strong>Mandarin</strong>
+                  <span class="lang-badge">Excellent</span>
+                </div>
+                <span class="lang-region">Taiwan, Mainland China &amp; Mandarin-speaking Singapore</span>
+              </li>
+              <li>
+                <div class="lang-spec-top">
+                  <strong>English</strong>
+                  <span class="lang-badge">Fluent · IELTS 7.0</span>
+                </div>
+                <span class="lang-region">Multinational enterprises, Singapore &amp; ASEAN markets</span>
+              </li>
             </ul>
-          </div>
+          </aside>
+
+          <!-- Wide NetApp INSIGHT Feature Photo (Replaces sunset photo) -->
+          <figure class="bento-card bento-feature-photo reveal" style="--delay: 2" style="margin: 0;">
+            <div class="feature-media">
+              <picture>
+                <source srcset="assets/kobe-netapp-insight.webp" type="image/webp" />
+                <img
+                  src="assets/kobe-netapp-insight.jpg"
+                  alt="Kobe Chik standing onstage behind the glowing NetApp logo at NetApp INSIGHT"
+                  width="1600"
+                  height="926"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <figcaption class="feature-caption">
+              <strong>NetApp INSIGHT</strong>
+              <p>Driving cloud, data infrastructure, and AI-readiness conversations across Greater China + ASEAN markets.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="section experience" aria-labelledby="experience-heading">
+    <section id="experience" class="section" aria-labelledby="experience-heading">
       <div class="container">
-        <h2 id="experience-heading" class="reveal">Experience</h2>
-        <ol class="timeline reveal-stagger">
-          <li class="timeline-item reveal" style="--reveal-delay: 0">
-            <div class="timeline-meta">
-              <time datetime="2025-08">Aug 2025 — Present</time>
-              <span class="place">Hong Kong · 100% remote</span>
+        <div class="section-header reveal">
+          <p class="eyebrow">Track Record</p>
+          <h2 id="experience-heading" class="section-title">
+            Experience. <span class="muted-phrase">Proven across global MNCs and 0-to-1 startups.</span>
+          </h2>
+        </div>
+
+        <ol class="experience-list">
+          <li class="role-card reveal" style="--delay: 0">
+            <div class="role-meta">
+              <div>
+                <time class="role-time" datetime="2025-08">Aug 2025 — Present</time>
+                <div class="role-place">Hong Kong · 100% Remote (Greater China + ASEAN)</div>
+              </div>
+              <span class="role-highlight-pill">120+ BANT Opps Qualified</span>
             </div>
-            <div class="timeline-body">
+            <div class="role-body">
               <h3>Business Development Representative</h3>
-              <p class="employer">Harte Hanks <span class="tag">MNC</span> <span class="sep">·</span> working for NetApp <span class="tag">MNC</span></p>
-              <ul>
-                <li>Conducted over 2,000 outbound and inbound prospecting (C-level and senior management) by cold calling and personalized email campaigns to convert qualified leads in all sectors in TW, SG, HK, Mainland China and ASEAN markets.</li>
-                <li>Qualified over 70 business opportunities using BANT framework through discovery calls and email engagements by scheduling introductory meetings for Client Executives.</li>
-                <li>Consistently exceeded KPIs of 80 daily activities (calls + emails) and 300 weekly unique leads.</li>
+              <p class="role-employer">
+                <span>Harte Hanks</span>
+                <span class="org-tag">MNC</span>
+                <span>· Deployed to <strong>NetApp</strong></span>
+                <span class="org-tag">Enterprise Tech</span>
+              </p>
+              <ul class="role-bullets">
+                <li>
+                  <strong>Enterprise Pipeline Generation:</strong> Originated and qualified <strong>120+ BANT sales opportunities</strong> through consultative discovery calls and personalized email cadences, booking high-intent introductory meetings directly for NetApp Client Executives.
+                </li>
+                <li>
+                  <strong>C-Level Multi-Market Outbound:</strong> Executed <strong>3,000+ outbound and inbound prospecting touches</strong> engaging C-suite and senior IT leaders across Greater China (Hong Kong, Taiwan, Mainland China) and ASEAN (Singapore &amp; Southeast Asia).
+                </li>
+                <li>
+                  <strong>Sustained Benchmark Outperformance:</strong> Consistently exceeded outbound KPIs, maintaining <strong>80+ daily activities</strong> (cold calls + personalized emails) and researching/sequencing <strong>300+ unique leads per week</strong> across Salesforce, Salesloft, Orum, and Autobound.
+                </li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item reveal" style="--reveal-delay: 1">
-            <div class="timeline-meta">
-              <time datetime="2024-12">Dec 2024 — Aug 2025</time>
-              <span class="place">Hong Kong</span>
+          <li class="role-card reveal" style="--delay: 1">
+            <div class="role-meta">
+              <div>
+                <time class="role-time" datetime="2024-12">Dec 2024 — Aug 2025</time>
+                <div class="role-place">Hong Kong</div>
+              </div>
+              <span class="role-highlight-pill">400+ Customers Automated</span>
             </div>
-            <div class="timeline-body">
+            <div class="role-body">
               <h3>Sales Support Administrator</h3>
-              <p class="employer">ACT Genomics <span class="tag">MNC</span></p>
-              <ul>
-                <li>Analyzed sales and finance data using Excel and AI analysis tools to provide actionable insights, supporting strategic business development initiatives.</li>
-                <li>Developed and maintained an automated email notification system in collaboration with multiple teams, providing timely updates to 400+ customers that enhanced trust and managed expectations.</li>
+              <p class="role-employer">
+                <span>ACT Genomics</span>
+                <span class="org-tag">MNC · Biotech</span>
+              </p>
+              <ul class="role-bullets">
+                <li>
+                  <strong>Customer Communication Automation:</strong> Co-developed and maintained an automated email notification workflow serving <strong>400+ customers</strong> across cross-functional teams, eliminating manual status follow-ups and strengthening account trust.
+                </li>
+                <li>
+                  <strong>AI-Enhanced Commercial Analytics:</strong> Analyzed sales and financial datasets using Excel and AI analytics tools to surface revenue trends and deliver actionable reporting for regional business development planning.
+                </li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item reveal" style="--reveal-delay: 2">
-            <div class="timeline-meta">
-              <time datetime="2023-12">Dec 2023 — Nov 2024</time>
-              <span class="place">Hong Kong</span>
+          <li class="role-card reveal" style="--delay: 2">
+            <div class="role-meta">
+              <div>
+                <time class="role-time" datetime="2023-12">Dec 2023 — Nov 2024</time>
+                <div class="role-place">Hong Kong</div>
+              </div>
+              <span class="role-highlight-pill">100+ Clients &amp; Investors</span>
             </div>
-            <div class="timeline-body">
+            <div class="role-body">
               <h3>Lead Manager of Business Development</h3>
-              <p class="employer">OAO Limited <span class="tag">Startup</span></p>
-              <ul>
-                <li>Researched markets to grow business, connected with 100+ clients/investors, managed CRM and sales pipelines, and gave tech support to users by F2F and in-house online resources.</li>
-                <li>Planned and executed digital marketing strategies to boost SEO, created 20+ content pieces to build brand awareness and increase brand exposure.</li>
+              <p class="role-employer">
+                <span>OAO Limited</span>
+                <span class="org-tag">Startup</span>
+              </p>
+              <ul class="role-bullets">
+                <li>
+                  <strong>0-to-1 Commercial &amp; Investor Pipeline:</strong> Spearheaded market research and outbound relationship building with <strong>100+ prospective clients and investors</strong>, owning CRM pipeline management and hands-on product onboarding (in-person and online).
+                </li>
+                <li>
+                  <strong>Inbound &amp; SEO Demand Generation:</strong> Designed digital growth campaigns and authored <strong>20+ SEO-optimized content pieces</strong>, expanding organic search visibility and early-stage brand reach.
+                </li>
               </ul>
             </div>
           </li>
@@ -231,170 +411,229 @@
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="section skills" aria-labelledby="skills-heading">
+    <!-- Skills / Tech Specs -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-heading">
       <div class="container">
-        <h2 id="skills-heading" class="reveal">Skills</h2>
-        <div class="skills-grid reveal-stagger">
-          <div class="skill-block reveal" style="--reveal-delay: 0">
-            <h3>Key skills</h3>
-            <ul class="chip-list" role="list">
-              <li>Software sales</li>
-              <li>Hardware sales</li>
-              <li>Business development</li>
-              <li>B2B sales</li>
-              <li>Analytical thinking</li>
-              <li>Market research</li>
-              <li>Data analysis</li>
-              <li>Relationship building</li>
-              <li>Gen AI utilization</li>
-              <li>Curiosity &amp; lifelong learning</li>
-              <li>Multilingual communication</li>
-            </ul>
-          </div>
-          <div class="skill-block reveal" style="--reveal-delay: 1">
-            <h3>Technical</h3>
+        <div class="section-header reveal">
+          <p class="eyebrow">Capabilities &amp; Tooling</p>
+          <h2 id="skills-heading" class="section-title">
+            Built for modern sales teams. <span class="muted-phrase">Fluent across CRM, engagement, and AI stacks.</span>
+          </h2>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-card reveal" style="--delay: 0">
+            <h3>Sales &amp; Outbound Stack</h3>
+            <p class="spec-sub">Daily CRM, parallel dialing, sequencing &amp; prospecting</p>
             <ul class="chip-list" role="list">
               <li>Salesforce</li>
               <li>Salesloft</li>
-              <li>Drift</li>
-              <li>ZoomInfo</li>
+              <li>Orum</li>
+              <li>Autobound</li>
               <li>LinkedIn Sales Navigator</li>
-              <li>Multimodal Gen AI</li>
-              <li>Agentic AI</li>
-              <li>Manus AI</li>
-              <li>Perplexity</li>
-              <li>ChatGPT</li>
-              <li>Claude</li>
-              <li>Grok</li>
-              <li>Gemini</li>
-              <li>Notion</li>
-              <li>Trello</li>
-              <li>MS Office</li>
+              <li>ZoomInfo</li>
+              <li>Drift</li>
+              <li>MS Excel &amp; Office</li>
             </ul>
           </div>
-          <div class="skill-block reveal" style="--reveal-delay: 2">
-            <h3>Languages</h3>
-            <ul class="lang-list">
-              <li>
-                <strong>English</strong>
-                <span>Fluent · IELTS Academic 7.0</span>
-              </li>
-              <li>
-                <strong>Cantonese</strong>
-                <span>Native</span>
-              </li>
-              <li>
-                <strong>Mandarin</strong>
-                <span>Excellent</span>
-              </li>
+
+          <div class="spec-card reveal" style="--delay: 1">
+            <h3>AI &amp; Workflow Stack</h3>
+            <p class="spec-sub">Research intelligence, automation &amp; workspace ops</p>
+            <ul class="chip-list" role="list">
+              <li>Claude</li>
+              <li>ChatGPT</li>
+              <li>Perplexity</li>
+              <li>Gemini</li>
+              <li>Agentic &amp; Multimodal AI</li>
+              <li>Manus AI</li>
+              <li>Notion</li>
+              <li>Trello</li>
+            </ul>
+          </div>
+
+          <div class="spec-card reveal" style="--delay: 2">
+            <h3>Enterprise BD Core</h3>
+            <p class="spec-sub">Commercial execution &amp; territory development</p>
+            <ul class="chip-list" role="list">
+              <li>Enterprise Software &amp; Hardware Sales</li>
+              <li>BANT Discovery &amp; Qualification</li>
+              <li>C-Suite Cold Calling</li>
+              <li>Greater China + ASEAN Expansion</li>
+              <li>Sales &amp; Pipeline Analytics</li>
+              <li>Consultative Relationship Building</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Education + Certifications -->
-    <section id="education" class="section education" aria-labelledby="education-heading">
+    <!-- Education, Certifications & Personal Beyond Work -->
+    <section id="education" class="section" aria-labelledby="education-heading">
       <div class="container">
-        <h2 id="education-heading" class="reveal">Education &amp; certifications</h2>
-        <div class="edu-grid reveal-stagger">
-          <article class="edu-card reveal" style="--reveal-delay: 0">
-            <h3>Shanghai University of Sport</h3>
-            <p class="degree">Bachelor of Management in Sports Economics and Management</p>
+        <div class="section-header reveal">
+          <p class="eyebrow">Credentials &amp; Character</p>
+          <h2 id="education-heading" class="section-title">
+            Academic foundation. <span class="muted-phrase">Continuous commercial learning.</span>
+          </h2>
+        </div>
+
+        <div class="edu-layout">
+          <article class="bento-card edu-degree-card reveal" style="--delay: 0">
+            <div>
+              <p class="eyebrow">Degree</p>
+              <h3>Shanghai University of Sport</h3>
+              <p class="degree-title">Bachelor of Management in Sports Economics and Management</p>
+            </div>
             <p class="edu-meta">
-              <time datetime="2023-07">Jul 2023</time>
-              <span class="sep">·</span>
-              Shanghai, China
+              <time datetime="2023-07">Jul 2023</time> · Shanghai, China
             </p>
           </article>
-          <article class="edu-card certs certs-compact reveal" style="--reveal-delay: 1">
-            <h3>Certifications</h3>
-            <ul class="cert-list" id="cert-list">
-              <li class="cert-visible">
-                <span class="cert-name">Google Certified — Fundamentals of Digital Marketing</span>
-                <span class="cert-meta">ID: GTP5WGY72</span>
+
+          <article class="bento-card edu-certs-card reveal" style="--delay: 1">
+            <div class="certs-header">
+              <h3>Verified Certifications</h3>
+              <span class="certs-hint">Click any ID to copy</span>
+            </div>
+            <ul class="cert-list">
+              <li class="cert-item">
+                <div class="cert-info">
+                  <span class="cert-issuer">The Wharton School</span>
+                  <span class="cert-name">Introduction to Corporate Finance</span>
+                </div>
+                <button type="button" class="cert-copy-btn" id="cert-copy-1" data-copy="K3S4K3VTTZWU" aria-label="Copy credential ID K3S4K3VTTZWU">
+                  ID: K3S4K3VTTZWU
+                </button>
               </li>
-              <li class="cert-visible">
-                <span class="cert-name">LinkedIn Certified — Digital Marketing Foundations</span>
-                <span class="cert-meta">ID: AeMzEGUNWSl33ujUDYySvspK8jXD</span>
+              <li class="cert-item">
+                <div class="cert-info">
+                  <span class="cert-issuer">The Wharton School</span>
+                  <span class="cert-name">Introduction to Marketing</span>
+                </div>
+                <button type="button" class="cert-copy-btn" id="cert-copy-2" data-copy="5HYN92N6QTQQ" aria-label="Copy credential ID 5HYN92N6QTQQ">
+                  ID: 5HYN92N6QTQQ
+                </button>
               </li>
-              <li class="cert-visible">
-                <span class="cert-name">LinkedIn Certified — Corporate Financial Statement Analysis</span>
-                <span class="cert-meta">ID: AUF-6ijCX0Y6z8wsTYuyn957Rmwj</span>
+              <li class="cert-item">
+                <div class="cert-info">
+                  <span class="cert-issuer">Google</span>
+                  <span class="cert-name">Fundamentals of Digital Marketing</span>
+                </div>
+                <button type="button" class="cert-copy-btn" id="cert-copy-3" data-copy="GTP5WGY72" aria-label="Copy credential ID GTP5WGY72">
+                  ID: GTP5WGY72
+                </button>
               </li>
-              <li class="cert-visible">
-                <span class="cert-name">The Wharton School Certified — Introduction to Marketing</span>
-                <span class="cert-meta">ID: 5HYN92N6QTQQ</span>
+              <li class="cert-item">
+                <div class="cert-info">
+                  <span class="cert-issuer">LinkedIn</span>
+                  <span class="cert-name">Corporate Financial Statement Analysis</span>
+                </div>
+                <button type="button" class="cert-copy-btn" id="cert-copy-4" data-copy="AUF-6ijCX0Y6z8wsTYuyn957Rmwj" aria-label="Copy credential ID AUF-6ijCX0Y6z8wsTYuyn957Rmwj">
+                  ID: AUF-6ijCX0Y6…
+                </button>
               </li>
-              <li class="cert-visible">
-                <span class="cert-name">The Wharton School Certified — Introduction to Corporate Finance</span>
-                <span class="cert-meta">ID: K3S4K3VTTZWU</span>
+              <li class="cert-item">
+                <div class="cert-info">
+                  <span class="cert-issuer">LinkedIn</span>
+                  <span class="cert-name">Digital Marketing Foundations</span>
+                </div>
+                <button type="button" class="cert-copy-btn" id="cert-copy-5" data-copy="AeMzEGUNWSl33ujUDYySvspK8jXD" aria-label="Copy credential ID AeMzEGUNWSl33ujUDYySvspK8jXD">
+                  ID: AeMzEGUNWSl3…
+                </button>
               </li>
             </ul>
           </article>
-        </div>
 
-        <aside class="interests reveal" aria-labelledby="interests-heading">
-          <h3 id="interests-heading">Interests</h3>
-          <p>Football · Golf · Travel · Workout · Long term investment · Music · Movie</p>
-          <div class="interest-photos reveal-stagger" role="list">
-            <figure class="interest-photo reveal parallax-wrap" role="listitem" style="--reveal-delay: 0" data-parallax="0.08">
+          <!-- Personalized Beyond Work Card (Mountain photo, zero face badge overlap) -->
+          <aside class="bento-card beyond-card reveal" style="--delay: 2" aria-labelledby="beyond-heading">
+            <div class="beyond-photo-wrap">
               <picture>
-                <source srcset="assets/kobe-travel-mountain.webp" type="image/webp" />
+                <source srcset="assets/kobe-mountain-summit.webp" type="image/webp" />
                 <img
-                  class="parallax-target"
-                  src="assets/kobe-travel-mountain.jpg"
-                  alt="Kobe smiling at a mountain lookout with blue hazy ranges behind him"
+                  src="assets/kobe-mountain-summit.jpg"
+                  alt="Kobe Chik smiling at a mountain summit viewpoint"
                   width="600"
                   height="600"
                   loading="lazy"
                   decoding="async"
                 />
               </picture>
-              <figcaption>Travel</figcaption>
-            </figure>
-            <figure class="interest-photo reveal parallax-wrap" role="listitem" style="--reveal-delay: 1" data-parallax="0.1">
-              <picture>
-                <source srcset="assets/kobe-travel-pier.webp" type="image/webp" />
-                <img
-                  class="parallax-target"
-                  src="assets/kobe-travel-pier.jpg"
-                  alt="Kobe on a wooden pier overlooking the ocean at golden sunset"
-                  width="600"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <figcaption>Travel</figcaption>
-            </figure>
-          </div>
-        </aside>
+            </div>
+            <div class="beyond-body">
+              <p class="eyebrow">Beyond the Pipeline</p>
+              <h3 id="beyond-heading">Athlete’s discipline. Long-term investor’s mindset.</h3>
+              <p>
+                Trained in sports economics and happiest when competing or exploring—whether on the football pitch,
+                dialing in a golf swing, hiking new mountain trails, or studying long-term compounding businesses.
+                That same consistency and curiosity fuel how I show up for prospects and teammates every day.
+              </p>
+              <ul class="chip-list" role="list" aria-label="Personal interests">
+                <li>Football</li>
+                <li>Golf</li>
+                <li>Strength Training</li>
+                <li>Long-Term Investing</li>
+                <li>Travel</li>
+                <li>Music &amp; Film</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section contact" aria-labelledby="contact-heading">
-      <div class="container narrow">
-        <h2 id="contact-heading" class="reveal">Let’s connect</h2>
-        <p class="lead reveal">
-          Open to business development and tech sales roles in enterprise tech and startups.
-          Reach out anytime — happy to chat.
-        </p>
-        <div class="social-links contact-social reveal" aria-label="Social links">
-          <a class="social-link" href="mailto:chikyuifungkobe@gmail.com" aria-label="Email Kobe">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
-          </a>
-          <a class="social-link" href="https://wa.me/85246781645" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kobe">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.56 3.75 1.53 5.28L2 22l4.94-1.6a9.87 9.87 0 0 0 5.1 1.4h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.11h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1 1 1.02-3.02-.2-.31a8.16 8.16 0 0 1-1.26-4.35c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.53-3.69 8.22-8.24 8.22zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.4-.12-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-1.46-.73-2.42-1.3-3.38-2.95-.26-.44.26-.41.74-1.37.08-.17.04-.31-.03-.43-.08-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.68 2.12.83 2.55.66 3.01.62.46-.04 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
-          </a>
-          <a class="social-link" href="https://www.linkedin.com/in/kobechik" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
-          </a>
-          <a class="social-link" href="https://www.instagram.com/kobechik" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-          </a>
+    <section id="contact" class="section section-alt" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card reveal">
+          <p class="eyebrow">Next Chapter</p>
+          <h2 id="contact-heading">Ready to build pipeline together.</h2>
+          <p class="contact-lead">
+            Exploring BDR, SDR, and Enterprise Sales opportunities across Hong Kong, Greater China, and ASEAN markets in enterprise tech and high-growth startups.
+          </p>
+
+          <div class="contact-actions">
+            <a
+              class="contact-pill primary"
+              id="contact-linkedin-btn"
+              href="https://www.linkedin.com/in/kobechik"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+              Connect on LinkedIn
+            </a>
+
+            <a
+              class="contact-pill"
+              id="contact-email-btn"
+              href="mailto:chikyuifungkobe@gmail.com"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+              Email Kobe
+            </a>
+
+            <a
+              class="contact-pill"
+              id="contact-whatsapp-btn"
+              href="https://wa.me/85246781645"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.56 3.75 1.53 5.28L2 22l4.94-1.6a9.87 9.87 0 0 0 5.1 1.4h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.11h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1 1 1.02-3.02-.2-.31a8.16 8.16 0 0 1-1.26-4.35c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.81c0 4.53-3.69 8.22-8.24 8.22zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.4-.12-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-1.46-.73-2.42-1.3-3.38-2.95-.26-.44.26-.41.74-1.37.08-.17.04-.31-.03-.43-.08-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09 0 1.23.9 2.42 1.02 2.59.13.17 1.77 2.7 4.29 3.68 2.12.83 2.55.66 3.01.62.46-.04 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+              WhatsApp
+            </a>
+
+            <button
+              type="button"
+              class="contact-pill"
+              id="copy-email-btn"
+              data-copy="chikyuifungkobe@gmail.com"
+            >
+              Copy Email Address
+            </button>
+          </div>
+
+          <p class="contact-direct">chikyuifungkobe@gmail.com · +852 4678 1645 · Hong Kong</p>
         </div>
       </div>
     </section>
@@ -402,16 +641,16 @@
 
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Kobe Chik</p>
-      <p class="footer-note">Hong Kong</p>
+      <p>© <span id="year"></span> Kobe Chik · Hong Kong (PR)</p>
+      <p>Enterprise Tech Business Development · Greater China + ASEAN · English · Cantonese · Mandarin</p>
     </div>
   </footer>
+
+  <div id="apple-toast" class="apple-toast" role="status" aria-live="polite"></div>
 
   <script
     src="script.js"
     onerror="document.documentElement.classList.remove('js')"
   ></script>
-  <!-- Vercel Web Analytics: no-op locally, activates automatically once deployed on Vercel -->
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

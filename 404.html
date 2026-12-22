@@ -1,15 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found · Kobe Chik</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
   <style>
     .not-found {
       min-height: 100vh;
@@ -19,27 +16,28 @@
       justify-content: center;
       text-align: center;
       padding: 2rem;
-      gap: 1rem;
-    }
-    .not-found .eyebrow {
-      opacity: 0.7;
+      gap: 0.9rem;
     }
     .not-found h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
       margin: 0;
     }
-    .not-found p {
-      max-width: 32rem;
-      opacity: 0.85;
+    .not-found p.desc {
+      max-width: 30rem;
+      margin: 0 0 0.75rem;
+      color: var(--ink-secondary);
     }
   </style>
 </head>
 <body>
   <main class="not-found">
     <p class="eyebrow">404</p>
-    <h1>Page not found</h1>
-    <p>The page you're looking for doesn't exist or may have moved.</p>
-    <a class="btn btn-primary" href="/">Back to homepage</a>
+    <h1>Page not found.</h1>
+    <p class="desc">The page you’re looking for doesn’t exist or may have moved.</p>
+    <a class="btn-primary" href="/">Back to homepage</a>
   </main>
 </body>
 </html>

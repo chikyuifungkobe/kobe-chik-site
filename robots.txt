@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://v0-kobechik.vercel.app/sitemap.xml
+Sitemap: https://kobechik.vercel.app/sitemap.xml
